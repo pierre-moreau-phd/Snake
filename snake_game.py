@@ -10,15 +10,20 @@ class Direction(Enum):
     DOWN = 4
 
 class SnakeGameAI:
-    def __init__(self, w=640, h=480, block_size=20, vision_radius=3):
+    def __init__(self, w=640, h=480, block_size=20, vision_radius=3, headless=False):
         self.w = w
         self.h = h
         self.block_size = block_size
         self.vision_radius = vision_radius
-        
-        # init display - créer une surface au lieu d'une fenêtre
-        self.display = pygame.Surface((self.w, self.h))
-        self.clock = pygame.time.Clock()
+        self.headless = headless
+
+        if not headless:
+            # init display - créer une surface au lieu d'une fenêtre
+            self.display = pygame.Surface((self.w, self.h))
+            self.clock = pygame.time.Clock()
+        else:
+            self.display = None
+            self.clock = None
         
         # init colors
         self.WHITE = (255, 255, 255)
@@ -53,17 +58,18 @@ class SnakeGameAI:
             
     def play_step(self, action):
         self.frame_iteration += 1
-        
-        # 1. collect user input
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                pygame.quit()
-                quit()
-        
+
+        # 1. collect user input (only when running with a real pygame loop)
+        if not self.headless:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+
         # 2. move
         self._move(action) # update the head
         self.snake.insert(0, self.head)
-        
+
         # 3. check if game over
         reward = 0
         game_over = False
@@ -71,7 +77,7 @@ class SnakeGameAI:
             game_over = True
             reward = -10
             return reward, game_over, self.score
-            
+
         # 4. place new food or just move
         if self.head == self.food:
             self.score += 1
@@ -79,11 +85,12 @@ class SnakeGameAI:
             self._place_food()
         else:
             self.snake.pop()
-        
-        # 5. update ui and clock
-        self._update_ui()
-        self.clock.tick(60)
-        
+
+        # 5. update ui and clock (skipped in headless training mode)
+        if not self.headless:
+            self._update_ui()
+            self.clock.tick(60)
+
         # 6. return game over and score
         return reward, game_over, self.score
     

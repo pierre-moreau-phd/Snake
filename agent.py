@@ -68,7 +68,24 @@ class Agent:
     def get_weights(self):
         """Retourne les poids du modèle pour visualisation"""
         return self.model.get_weights()
-    
+
     def get_biases(self):
         """Retourne les biais du modèle pour visualisation"""
-        return self.model.get_biases() 
+        return self.model.get_biases()
+
+    def act_with_trace(self, state):
+        """Greedy action + hidden activations & Q-values, for replay recording.
+
+        No exploration — used by train_headless to capture clean evaluation
+        episodes at milestone generations. Returns (action, q_values, activations).
+        """
+        state0 = torch.tensor(state, dtype=torch.float).to(self.device)
+        output, hidden = self.model(state0, return_activations=True)
+
+        q_values = output.cpu().detach().numpy().tolist()
+        activations = hidden.cpu().detach().numpy().tolist()
+
+        move_idx = int(torch.argmax(output).item())
+        action = [0, 0, 0]
+        action[move_idx] = 1
+        return action, q_values, activations

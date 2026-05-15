@@ -20,10 +20,12 @@ class Linear_QNet(nn.Module):
         # Déplacer le modèle sur le device approprié
         self.to(self.device)
         
-    def forward(self, x):
-        x = F.relu(self.linear1(x))
-        x = self.linear2(x)
-        return x
+    def forward(self, x, return_activations=False):
+        hidden = F.relu(self.linear1(x))
+        output = self.linear2(hidden)
+        if return_activations:
+            return output, hidden
+        return output
     
     def save(self, file_name='model.pth'):
         torch.save(self.state_dict(), file_name)
