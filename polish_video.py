@@ -89,16 +89,37 @@ def gen_drone(duration: float):
 
 # ── Events → SFX track ──────────────────────────────────────────────────────
 def collect_events(timeline):
-    """Yield (global_time_seconds, event_type) for every segment+event."""
+    """Yield (global_time_seconds, event_type) for every segment+event.
+
+    Handles both v1 (single `clip` per segment, full episode replayed) and
+    v2 (multi-`clips` per segment with explicit frame ranges).
+    """
+    version = timeline.get("version", 1)
     for seg in timeline["segments"]:
-        ep = load_episode(Path(seg["clip"]["episode"]))
-        n_src = len(ep.frames)
-        if n_src == 0:
-            continue
-        for i, f in enumerate(ep.frames):
-            if f.event in ("ate_food", "death"):
-                t_in_seg = i * seg["audio_duration"] / n_src
-                yield seg["start_time"] + t_in_seg, f.event
+        if version >= 2:
+            cursor = seg["start_time"]
+            for clip in seg["clips"]:
+                ep = load_episode(Path(clip["episode"]))
+                f0, f1 = clip["frame_start"], clip["frame_end"]
+                src_n = f1 - f0
+                if src_n <= 0:
+                    continue
+                disp = clip["display_duration"]
+                for i in range(f0, f1):
+                    f = ep.frames[i]
+                    if f.event in ("ate_food", "death"):
+                        t_in_clip = (i - f0) * disp / src_n
+                        yield cursor + t_in_clip, f.event
+                cursor += disp
+        else:
+            ep = load_episode(Path(seg["clip"]["episode"]))
+            n_src = len(ep.frames)
+            if n_src == 0:
+                continue
+            for i, f in enumerate(ep.frames):
+                if f.event in ("ate_food", "death"):
+                    t_in_seg = i * seg["audio_duration"] / n_src
+                    yield seg["start_time"] + t_in_seg, f.event
 
 
 def build_sfx_track(timeline) -> np.ndarray:
@@ -152,17 +173,22 @@ def split_sentences(text: str):
 
 
 def build_srt(timeline) -> str:
+    """SRT sidecar — uses narration window only (skips tail_silence in v2)."""
     entries = []
     idx = 1
+    version = timeline.get("version", 1)
     for seg in timeline["segments"]:
         seg_start = seg["start_time"]
-        seg_dur = seg["end_time"] - seg_start
+        if version >= 2:
+            window = seg["narration_duration"]
+        else:
+            window = seg["end_time"] - seg_start
         sentences = split_sentences(seg["text"])
         total_chars = sum(len(s) for s in sentences) or 1
         cursor = 0.0
         for sent in sentences:
             share = len(sent) / total_chars
-            dur = seg_dur * share
+            dur = window * share
             entries.append(
                 f"{idx}\n"
                 f"{srt_timestamp(seg_start + cursor)} --> "
