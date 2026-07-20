@@ -53,8 +53,18 @@ def draw_quadrant(surface, frame_agent, cell_rect, label, theme, fonts, is_dead,
     # Label band
     label_band = pygame.Rect(cell_rect.left, cell_rect.top, cell_rect.width, 60)
     pygame.draw.rect(surface, theme["bg"], label_band)
-    lbl_surf = fonts["label"].render(label, True, theme["gen_text"])
-    surface.blit(lbl_surf, lbl_surf.get_rect(center=label_band.center))
+    lines = label.split("|")
+    if len(lines) > 1:                                  # label sur 2 lignes (police réduite)
+        lf = fonts.get("label_small", fonts["label"])
+        surfs = [lf.render(s, True, theme["gen_text"]) for s in lines]
+        total_h = sum(s.get_height() for s in surfs)
+        y = label_band.centery - total_h // 2
+        for s in surfs:
+            surface.blit(s, s.get_rect(centerx=label_band.centerx, top=y))
+            y += s.get_height()
+    else:
+        lbl_surf = fonts["label"].render(label, True, theme["gen_text"])
+        surface.blit(lbl_surf, lbl_surf.get_rect(center=label_band.center))
 
     # Game area = square below the label band
     game_top = label_band.bottom + 8
@@ -155,6 +165,7 @@ def main():
     fonts = {
         "title": pygame.font.Font(None, 60),
         "label": pygame.font.Font(None, 44),
+        "label_small": pygame.font.Font(None, 32),
         "score": pygame.font.Font(None, 48),
         "cross": pygame.font.Font(None, 260),
     }
@@ -174,7 +185,7 @@ def main():
         surface.fill(theme["bg"])
         # Top header
         title_surf = fonts["title"].render(
-            "L'évolution d'une IA  ·  4 stades", True, theme["gen_text"])
+            data.get("title", "L'évolution d'une IA  ·  4 stades"), True, theme["gen_text"])
         surface.blit(title_surf, title_surf.get_rect(center=(CANVAS_W // 2, HEADER_H // 2)))
 
         for i, (cell, ag_meta) in enumerate(zip(cells, agents_meta)):

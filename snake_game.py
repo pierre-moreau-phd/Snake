@@ -10,12 +10,13 @@ class Direction(Enum):
     DOWN = 4
 
 class SnakeGameAI:
-    def __init__(self, w=640, h=480, block_size=20, vision_radius=3, headless=False):
+    def __init__(self, w=640, h=480, block_size=20, vision_radius=3, headless=False, timeout_factor=100):
         self.w = w
         self.h = h
         self.block_size = block_size
         self.vision_radius = vision_radius
         self.headless = headless
+        self.timeout_factor = timeout_factor  # mort si frame_iteration > timeout_factor*len(snake) ; relâcher pour le solveur hamiltonien
 
         if not headless:
             # init display - créer une surface au lieu d'une fenêtre
@@ -50,11 +51,13 @@ class SnakeGameAI:
         self.frame_iteration = 0
         
     def _place_food(self):
-        x = random.randint(0, (self.w-self.block_size)//self.block_size)*self.block_size
-        y = random.randint(0, (self.h-self.block_size)//self.block_size)*self.block_size
-        self.food = [x, y]
-        if self.food in self.snake:
-            self._place_food()
+        # choisit une case LIBRE (sans récursion : l'original explosait quand la grille se remplit)
+        occupied = {tuple(p) for p in self.snake}
+        free = [[x, y]
+                for x in range(0, self.w, self.block_size)
+                for y in range(0, self.h, self.block_size)
+                if (x, y) not in occupied]
+        self.food = random.choice(free) if free else None   # None = grille pleine (victoire)
             
     def play_step(self, action):
         self.frame_iteration += 1
@@ -73,7 +76,7 @@ class SnakeGameAI:
         # 3. check if game over
         reward = 0
         game_over = False
-        if self.is_collision() or self.frame_iteration > 100*len(self.snake):
+        if self.is_collision() or self.frame_iteration > self.timeout_factor*len(self.snake):
             game_over = True
             reward = -10
             return reward, game_over, self.score
