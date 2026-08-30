@@ -22,7 +22,7 @@ from sonify import note, add, SR, freq_for
 
 COLS = ROWS = 28
 BLOCK = 20
-HERE = "/Users/pierre/Projets/Snake"
+HERE = "/Users/pierre/Projets/videos/Snake"
 MUET = f"{HERE}/runs/compare/cold_open_muet.mp4"
 WAV = f"{HERE}/runs/compare/cold_open.wav"
 OUT = f"{HERE}/runs/compare/cold_open.mp4"

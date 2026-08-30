@@ -4,7 +4,7 @@ superpose avec le filtre `overlay` aux bons instants. Bandeau bas, semi-transpar
 import subprocess
 import pygame
 
-HERE = "/Users/pierre/Projets/Snake/runs/compare"
+HERE = "/Users/pierre/Projets/videos/Snake/runs/compare"
 SRC = f"{HERE}/comparatif_hook.mp4"
 OUT = f"{HERE}/comparatif_final.mp4"
 W = 1080

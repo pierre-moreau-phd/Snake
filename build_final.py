@@ -4,7 +4,7 @@ Le défi annonce l'enjeu, le gagnant referme la boucle du hook (« sans IA »)."
 import subprocess
 import pygame
 
-H = "/Users/pierre/Projets/Snake/runs/compare"
+H = "/Users/pierre/Projets/videos/Snake/runs/compare"
 FF = "/opt/homebrew/bin/ffmpeg"
 V = ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30"]
 A = ["-c:a", "aac"]

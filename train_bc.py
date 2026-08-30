@@ -12,7 +12,7 @@ from snake_game import SnakeGameAI
 from model import Linear_QNet
 from views import VIEWS
 
-HERE = "/Users/pierre/Projets/Snake"
+HERE = "/Users/pierre/Projets/videos/Snake"
 EPOCHS = 40
 BATCH = 512
 EVAL_GAMES = 50

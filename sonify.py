@@ -9,7 +9,7 @@ import wave
 import subprocess
 import numpy as np
 
-HERE = "/Users/pierre/Projets/Snake"
+HERE = "/Users/pierre/Projets/videos/Snake"
 JSON = f"{HERE}/runs/compare/hetero_long.json"
 VIDEO = f"{HERE}/runs/compare/comparatif_long.mp4"
 WAV = f"{HERE}/runs/compare/sonif.wav"

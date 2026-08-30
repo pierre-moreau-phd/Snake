@@ -8,7 +8,7 @@ from snake_game import SnakeGameAI
 from model import Linear_QNet
 from views import VIEWS
 
-HERE = "/Users/pierre/Projets/Snake"
+HERE = "/Users/pierre/Projets/videos/Snake"
 COLS = ROWS = 28
 BLOCK = 20
 GAMES = 50

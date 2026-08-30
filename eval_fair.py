@@ -13,7 +13,7 @@ from model import Linear_QNet
 from solver import make_solver
 from views import VIEWS
 
-HERE = "/Users/pierre/Projets/Snake"
+HERE = "/Users/pierre/Projets/videos/Snake"
 COLS = ROWS = 28
 BLOCK = 20
 GAMES = 5

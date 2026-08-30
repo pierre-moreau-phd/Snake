@@ -4,3 +4,16 @@ venv/
 __pycache__/
 runs/
 *.mp4
+
+# --- regles communes aux projets video ---
+# Python
+*.pyc
+*.pyo
+.venv/
+
+# macOS
+
+# sorties generees (rendus, audio, logs) — ni les modeles ni les figures
+runs/**/*.wav
+runs/**/*.log
+runs/**/*.zip

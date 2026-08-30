@@ -18,7 +18,7 @@ from sonify import note, add, SR, freq_for
 
 COLS = ROWS = 28
 BLOCK = 20
-HERE = "/Users/pierre/Projets/Snake"
+HERE = "/Users/pierre/Projets/videos/Snake"
 MUET = f"{HERE}/runs/compare/hook_muet.mp4"
 WAV = f"{HERE}/runs/compare/hook.wav"
 OUT = f"{HERE}/runs/compare/hook_fullscreen.mp4"
