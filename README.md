@@ -33,7 +33,7 @@ python gui.py      # entraînement DQN en direct : jeu, réseau de neurones et c
 python solver.py   # l'algo parfait remplit la grille (≈ 1 s)
 ```
 
-Reproduire le comparatif (les modèles ne sont pas versionnés ; tout s'écrit dans `runs/`) :
+Les trois modèles filmés sont versionnés (`runs/main/models/gen_000050.pth`, `runs/bc_basic.pth`, `runs/bc_rich.pth`, ~18 Ko chacun) : les deux dernières commandes ci-dessous retrouvent les chiffres du comparatif sans réentraîner. Pour tout refaire depuis zéro (sorties dans `runs/`) :
 
 ```bash
 python train_headless.py --generations 10000 --milestones 50 10000 --output-dir runs/main  # DQN, long (≈ 10 h au run d'origine), non seedé
