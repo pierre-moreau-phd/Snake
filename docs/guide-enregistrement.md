@@ -44,7 +44,7 @@ L'interface a été redessinée pour faciliter l'enregistrement de vidéos :
 - **Zone de contrôles** : 300x1210 (droite, hors vidéo)
 - **Jeu Snake** : 560x560 pixels **AGRANDI** pour meilleure visibilité
 - **Réseau de neurones** : 180px de haut, **FOCUS sur la visualisation**
-- **Interface minimaliste** : Labels sur le réseau, explications dans le README
+- **Interface minimaliste** : Labels sur le réseau (entrées décrites dans `views.py` et `snake_game.py`)
 
 ## 🎥 Comment Enregistrer
 
@@ -91,7 +91,7 @@ L'interface a été redessinée pour faciliter l'enregistrement de vidéos :
 
 ### ✅ **Pour le Rendu Final**
 - **Format TikTok** : Ratio personnalisé (640x1210) - Interface épurée et focalisée
-- **Référence complète** : Consultez le README.md pour la description détaillée des labels
+- **Référence complète** : les 11 entrées du réseau sont définies dans `SnakeGameAI.get_state()` (`snake_game.py`)
 - **Contenu épuré** : Focus sur le jeu et l'apprentissage
 - **Stats visibles** : Record et moyenne toujours affichés dans la vidéo
 - **🧠 Réseau visible** : Visualisation complète du réseau neuronal dans la vidéo !

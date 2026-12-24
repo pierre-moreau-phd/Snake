@@ -17,3 +17,7 @@ runs/
 runs/**/*.wav
 runs/**/*.log
 runs/**/*.zip
+
+# notes internes (gardées en local, hors dépôt)
+PUBLISH.md
+CHANGELOG.md

@@ -1,9 +1,9 @@
 # Script vidéo — Snake : « À quoi sert (vraiment) une IA ? »
 
+*Document de travail de la vidéo. Version publiée : « Snake : un algo bête bat 3 IA » (comparatif à 4 en écran partagé, sans voix, sonifié).*
+
 > **Format** : longue ~6-8 min → on en extrait des shorts. **SANS voix** (cartons façon MathMotion + musique + sound design). Fond noir vectoriel + le jeu. Ton : *The Great Review* × *Code BH* (essai pour penser, comparatif pour montrer).
-> **⚠️ Texte OPTIONNEL — variante à tester (décision 2026-07-17)** : partir sur le **son pur** façon « 15 Sorting Algorithms » (sonification : pomme = note, remplissage = montée) + comparatif visuel, **sans texte**. Se juge sur le rendu. Le son pur porte le *QUOI* (satisfying, universel → idéal shorts) mais pas le *POURQUOI* (la thèse « la vue décide ») → le script narratif ci-dessous = **filet** si le propos ne passe pas muet ; sinon 2-3 cartons clés aux seules révélations.
-> **Pilote du format « comparatif d'IA »** (plusieurs IA/algos au même jeu, décliné multi-jeux — cf. mémoire).
-> **Thèse / fil rouge** : ce qui décide la performance d'une IA, ce n'est pas sa puissance — c'est **ce qu'on lui donne à VOIR**. (Cousin de Breakout features vs pixels.)
+> **Thèse / fil rouge** : ce qui décide la performance d'une IA, ce n'est pas sa puissance — c'est **ce qu'on lui donne à VOIR**.
 > **Honnêteté** : le timeout anti-boucle est un artefact d'entraînement (on évalue sans) ; l'algo parfait est lent (vrai défaut) ; l'imitation garde une fragilité résiduelle.
 
 ## Chiffres vérifiés (comparatif juste = vrai Snake, timeout relâché, même règle pour tous)
@@ -12,7 +12,7 @@
 | **Algo parfait** (hamiltonien) | **remplit (781)** | ne meurt **jamais** |
 | **Imitation QUI VOIT** (+position) | **remplit (781)** | fragilité résiduelle (~2/11 configs déraillent) |
 | Imitation AVEUGLE (11 bits) | 53 | collision |
-| RL / DQN (ton agent, meilleur = gen 50) | ~42 · pic 105 | collision |
+| RL / DQN (meilleur = gen 50) | ~42 · pic 105 | collision |
 
 ## COLD OPEN (0-12 s)
 - **Visuel** : l'algo parfait qui **remplit la grille**, hypnotique (satisfying façon « 15 Sorting Algorithms »).
@@ -43,7 +43,7 @@
 - « Et le jour où on en met une, ce qui décide, ce n'est ni sa taille ni sa puissance : **c'est ce qu'on lui donne à voir**. »
 - Ouverture série : « Et sur d'autres jeux ? » → renvoie au format comparatif.
 
-## COMPARATIF VISUEL (à rendre)
+## COMPARATIF VISUEL
 - Les **4 politiques** (parfait / RL / aveugle / voit) jouant **côte à côte** (split-screen), même départ → on voit en direct qui remplit, qui meurt. Satisfaisant + pédagogique (façon Code BH).
 - Pipeline : générer **un Episode JSON par politique** (via un clone de `record_evaluation_episode`, en branchant chaque politique), puis `render_episode.py` (1080×1920) / `render_multi.py` (split-screen).
 - ⚠️ Le solveur & le BC-rich remplissent → épisodes **longs** ; prévoir un time-lapse / accéléré pour le rendu.
@@ -53,9 +53,3 @@
 - **#1** « J'ai mis une IA sur Snake. Elle fait pire qu'un algo de 10 lignes. »
 - **#2** « La même IA + juste sa position → imbattable. » (la vue décide)
 - **#3** le comparatif 4-en-1.
-
-## DÉCISIONS / RESTE
-- Rendre le comparatif (générer 4 Episodes + split-screen ; gérer le solveur qui n'a pas de réseau → q_values/activations factices ou masquées).
-- Musique (montée sur le remplissage, **drop** sur la révélation « la vue »).
-- Cartons FR (dupliquer EN).
-- Point-témoin « sans voix » (comme Breakout) avant de figer.
