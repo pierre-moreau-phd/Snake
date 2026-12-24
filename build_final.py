@@ -1,11 +1,12 @@
 """Montage final : hook lent (+2 cartons) → CARTON DÉFI → comparatif (fluide puis
 remplissage accéléré, finit sur le verdict) → CARTON GAGNANT.
 Le défi annonce l'enjeu, le gagnant referme la boucle du hook (« sans IA »)."""
+import os
 import subprocess
 import pygame
 
-H = "/Users/pierre/Projets/videos/Snake/runs/compare"
-FF = "/opt/homebrew/bin/ffmpeg"
+H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "runs", "compare")
+FF = "ffmpeg"
 V = ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30"]
 A = ["-c:a", "aac"]
 GREEN = (159, 239, 143)

@@ -1,13 +1,14 @@
 """Ajoute un lit musical AMBIANT (pad harmonique procédural, sans percussion) SOUS le
 son pur (sonification), ducké + crescendo vers le verdict. Le son pur reste roi.
 Progression douce en La mineur (Am - F - C - G), pads tenus + crossfades."""
+import os
 import wave
 import subprocess
 
 import numpy as np
 
-H = "/Users/pierre/Projets/videos/Snake/runs/compare"
-FF = "/opt/homebrew/bin/ffmpeg"
+H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "runs", "compare")
+FF = "ffmpeg"
 SR = 44100
 SRC = f"{H}/comparatif_final.mp4"
 BED = f"{H}/bed.wav"
@@ -53,7 +54,7 @@ def ambient(dur, sr):
 
 def main():
     dur = float(subprocess.check_output(
-        ["/opt/homebrew/bin/ffprobe", "-v", "error", "-show_entries",
+        ["ffprobe", "-v", "error", "-show_entries",
          "format=duration", "-of", "csv=p=0", SRC]).strip())
     bed = ambient(dur, SR)
     fi, fo = int(1.0 * SR), int(1.5 * SR)

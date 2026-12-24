@@ -3,6 +3,7 @@ l'accuracy, PUIS fait jouer l'IA — pour voir si la vue enrichie la fait rattra
 
 Usage : python train_bc.py [basic|rich]
 """
+import os
 import sys
 import random
 import numpy as np
@@ -12,7 +13,7 @@ from snake_game import SnakeGameAI
 from model import Linear_QNet
 from views import VIEWS
 
-HERE = "/Users/pierre/Projets/videos/Snake"
+HERE = os.path.dirname(os.path.abspath(__file__))
 EPOCHS = 40
 BATCH = 512
 EVAL_GAMES = 50

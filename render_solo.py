@@ -4,6 +4,7 @@ continue). Réutilise le dessin de render_multi + la synthèse de sonify.
 
 Usage : python render_solo.py [max_frames] [stride]   (défaut 150000 / 225)
 """
+import os
 import sys
 import subprocess
 import tempfile
@@ -22,7 +23,7 @@ from sonify import note, add, SR, freq_for
 
 COLS = ROWS = 28
 BLOCK = 20
-HERE = "/Users/pierre/Projets/videos/Snake"
+HERE = os.path.dirname(os.path.abspath(__file__))
 MUET = f"{HERE}/runs/compare/cold_open_muet.mp4"
 WAV = f"{HERE}/runs/compare/cold_open.wav"
 OUT = f"{HERE}/runs/compare/cold_open.mp4"

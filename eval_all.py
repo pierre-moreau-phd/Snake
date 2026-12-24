@@ -1,6 +1,7 @@
 """Comparatif final en JEU (mêmes 50 parties, timeout normal) :
 Solveur PARFAIT · RL/DQN existant · Imitation vue 11 bits · Imitation vue enrichie.
 """
+import os
 import random
 import numpy as np
 import torch
@@ -8,7 +9,7 @@ from snake_game import SnakeGameAI
 from model import Linear_QNet
 from views import VIEWS
 
-HERE = "/Users/pierre/Projets/videos/Snake"
+HERE = os.path.dirname(os.path.abspath(__file__))
 COLS = ROWS = 28
 BLOCK = 20
 GAMES = 50

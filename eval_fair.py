@@ -4,6 +4,7 @@ moyen ET la cause de fin (collision / cap de pas / grille remplie).
 
 Politiques : Solveur PARFAIT · RL/DQN existant · Imitation 11 bits · Imitation +position.
 """
+import os
 from collections import Counter
 import random
 import numpy as np
@@ -13,7 +14,7 @@ from model import Linear_QNet
 from solver import make_solver
 from views import VIEWS
 
-HERE = "/Users/pierre/Projets/videos/Snake"
+HERE = os.path.dirname(os.path.abspath(__file__))
 COLS = ROWS = 28
 BLOCK = 20
 GAMES = 5

@@ -4,12 +4,13 @@ grave sec. On mixe les 4 agents en un WAV mono, puis on le mux sur la vidéo (ff
 
 Usage : python sonify.py   (lit runs/compare/hetero_long.json + comparatif_long.mp4)
 """
+import os
 import json
 import wave
 import subprocess
 import numpy as np
 
-HERE = "/Users/pierre/Projets/videos/Snake"
+HERE = os.path.dirname(os.path.abspath(__file__))
 JSON = f"{HERE}/runs/compare/hetero_long.json"
 VIDEO = f"{HERE}/runs/compare/comparatif_long.mp4"
 WAV = f"{HERE}/runs/compare/sonif.wav"

@@ -12,7 +12,7 @@ from snake_game import SnakeGameAI
 from solver import make_solver
 from views import VIEWS
 
-HERE = "/Users/pierre/Projets/videos/Snake"
+HERE = os.path.dirname(os.path.abspath(__file__))
 N = 150_000
 SCORE_CAP = 120
 

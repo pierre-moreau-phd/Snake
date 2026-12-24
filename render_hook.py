@@ -1,6 +1,7 @@
 """Hook plein écran LENT : on rejoue le solveur jusqu'à un remplissage moyen (warm-up
 silencieux), puis on filme ~4,5 s à petit stride pour qu'on SUIVE le serpent qui avance
 et remplit (le cold open à stride 225 allait trop vite → serpent invisible)."""
+import os
 import subprocess
 import tempfile
 import wave
@@ -18,7 +19,7 @@ from sonify import note, add, SR, freq_for
 
 COLS = ROWS = 28
 BLOCK = 20
-HERE = "/Users/pierre/Projets/videos/Snake"
+HERE = os.path.dirname(os.path.abspath(__file__))
 MUET = f"{HERE}/runs/compare/hook_muet.mp4"
 WAV = f"{HERE}/runs/compare/hook.wav"
 OUT = f"{HERE}/runs/compare/hook_fullscreen.mp4"

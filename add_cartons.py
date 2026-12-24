@@ -1,10 +1,11 @@
 """Ajoute 4 cartons de texte sobres (le propos) sur le comparatif.
 Comme ce ffmpeg n'a pas drawtext, on rend les cartons en PNG (pygame) puis on les
 superpose avec le filtre `overlay` aux bons instants. Bandeau bas, semi-transparent."""
+import os
 import subprocess
 import pygame
 
-HERE = "/Users/pierre/Projets/videos/Snake/runs/compare"
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "runs", "compare")
 SRC = f"{HERE}/comparatif_hook.mp4"
 OUT = f"{HERE}/comparatif_final.mp4"
 W = 1080
@@ -51,7 +52,7 @@ def main():
         chains.append(f"{prev}[{i+1}:v]overlay=0:H-h-70:enable='between(t,{a},{b})'{out}")
         prev = out
     fc = ";".join(chains)
-    subprocess.run(["/opt/homebrew/bin/ffmpeg", "-y", *inputs, "-filter_complex", fc,
+    subprocess.run(["ffmpeg", "-y", *inputs, "-filter_complex", fc,
                     "-map", "[vf]", "-map", "0:a", "-c:a", "copy", "-pix_fmt", "yuv420p", OUT],
                    check=True, capture_output=True)
     print(f"ok -> {OUT}")
